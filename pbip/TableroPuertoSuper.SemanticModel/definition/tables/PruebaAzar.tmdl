@@ -1,0 +1,32 @@
+table PruebaAzar
+	lineageTag: f0930c95-e209-42e0-acdb-1e507f5c5007
+
+	column 'Desplazamiento'
+		dataType: int64
+		lineageTag: bb4de077-e4ca-40df-929e-6e8fc92b3e39
+		summarizeBy: none
+		sourceColumn: Desplazamiento
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Correlacion'
+		dataType: double
+		formatString: 0.00
+		lineageTag: 04619648-ef3c-4b31-8e2d-f727b2e1e696
+		summarizeBy: none
+		sourceColumn: Correlacion
+
+		annotation SummarizationSetBy = Automatic
+
+	partition PruebaAzar = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(CarpetaDatos & "prueba_azar.csv"), [Delimiter = ",", Columns = 2, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"Desplazamiento", Int64.Type}, {"Correlacion", type number}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

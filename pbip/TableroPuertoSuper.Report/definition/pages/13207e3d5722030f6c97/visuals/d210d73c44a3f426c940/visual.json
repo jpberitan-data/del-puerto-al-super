@@ -1,0 +1,98 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "d210d73c44a3f426c940",
+  "position": {
+    "x": 960,
+    "y": 88,
+    "z": 0,
+    "width": 296,
+    "height": 616,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Lo que muestran los datos",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "12pt",
+                      "color": "#14563F",
+                      "fontFamily": "Roboto"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "En 2023 el precio de exportación en pesos cayó 19,9% y la carne vacuna en el súper bajó 2,5%.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#1E2A26",
+                      "fontFamily": "Roboto"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#1E2A26",
+                      "fontFamily": "Roboto"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "En 2025 la exportación en pesos subió 21,1% y el súper 11,5%, contra 4,6% de la inflación general.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#1E2A26",
+                      "fontFamily": "Roboto"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#1E2A26",
+                      "fontFamily": "Roboto"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "El súper acompaña la dirección, pero se mueve bastante menos.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#1E2A26",
+                      "fontFamily": "Roboto"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

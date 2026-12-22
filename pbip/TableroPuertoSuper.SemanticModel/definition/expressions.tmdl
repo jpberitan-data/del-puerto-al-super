@@ -1,0 +1,7 @@
+expression CarpetaDatos = "C:\TableroPuertoSuper\datos\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 65aaf8e5-4583-40df-a173-3db69bc360fe
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Text
+

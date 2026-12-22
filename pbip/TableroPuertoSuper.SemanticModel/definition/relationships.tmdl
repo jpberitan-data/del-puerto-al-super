@@ -1,0 +1,4 @@
+relationship 950b7fa3-ffcd-4cc0-baf1-977a24e0d0fe
+	fromColumn: Series.Fecha
+	toColumn: Calendario.Date
+

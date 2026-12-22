@@ -1,0 +1,159 @@
+table Medidas
+	lineageTag: 06bb124d-f446-47c1-af22-52f98ed44d4b
+
+	/// IPC de la carne vacuna fresca, contra el mismo mes del año anterior.
+	measure 'Carne vacuna en el súper %' =
+			VAR Act = SUM ( Series[IPCCarneVacuna] )
+			VAR Ant = CALCULATE ( SUM ( Series[IPCCarneVacuna] ), DATEADD ( Calendario[Date], -12, MONTH ) )
+			RETURN
+			    IF ( NOT ISBLANK ( Act ) && NOT ISBLANK ( Ant ), DIVIDE ( Act, Ant ) - 1 )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Mes a mes
+		lineageTag: d71acdfd-2287-4928-8f2c-e4e435c81757
+
+	measure 'Inflación general %' =
+			VAR Act = SUM ( Series[IPCGeneral] )
+			VAR Ant = CALCULATE ( SUM ( Series[IPCGeneral] ), DATEADD ( Calendario[Date], -12, MONTH ) )
+			RETURN
+			    IF ( NOT ISBLANK ( Act ) && NOT ISBLANK ( Ant ), DIVIDE ( Act, Ant ) - 1 )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Mes a mes
+		lineageTag: 5364b98e-8950-41ec-8587-ee5c9602aaf2
+
+	/// Precio de exportación de la carne bovina (USD por tonelada peso canal).
+	measure 'Exportación en dólares %' =
+			VAR Act = SUM ( Series[PrecioExpUSD] )
+			VAR Ant = CALCULATE ( SUM ( Series[PrecioExpUSD] ), DATEADD ( Calendario[Date], -12, MONTH ) )
+			RETURN
+			    IF ( NOT ISBLANK ( Act ) && NOT ISBLANK ( Ant ), DIVIDE ( Act, Ant ) - 1 )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Mes a mes
+		lineageTag: 93676dec-892c-4061-865c-fca3f03f77b4
+
+	/// Promedio mensual del dólar (BROU, punto medio entre compra y venta).
+	measure 'Dólar %' =
+			VAR Act = SUM ( Series[Dolar] )
+			VAR Ant = CALCULATE ( SUM ( Series[Dolar] ), DATEADD ( Calendario[Date], -12, MONTH ) )
+			RETURN
+			    IF ( NOT ISBLANK ( Act ) && NOT ISBLANK ( Ant ), DIVIDE ( Act, Ant ) - 1 )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Mes a mes
+		lineageTag: e54e66de-ea78-4d0e-bccb-f1c439ec0bc1
+
+	/// Precio de exportación convertido a pesos con el dólar del mes.
+	measure 'Exportación en pesos %' =
+			VAR Act = SUM ( Series[PrecioExpUYU] )
+			VAR Ant = CALCULATE ( SUM ( Series[PrecioExpUYU] ), DATEADD ( Calendario[Date], -12, MONTH ) )
+			RETURN
+			    IF ( NOT ISBLANK ( Act ) && NOT ISBLANK ( Ant ), DIVIDE ( Act, Ant ) - 1 )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Mes a mes
+		lineageTag: 9d14684c-93e7-4656-a8a6-6bd11403691a
+
+	/// La variación del precio de exportación del mes anterior: es la que más se parece a la del súper.
+	measure 'Exportación en pesos, mes anterior %' = CALCULATE ( [Exportación en pesos %], DATEADD ( Calendario[Date], -1, MONTH ) )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Mes a mes
+		lineageTag: d8a54e0f-73d6-40aa-8a94-cef2efbc8213
+
+	measure 'Dólar promedio' = AVERAGE ( Series[Dolar] )
+		formatString: 0.00
+		displayFolder: Mes a mes
+		lineageTag: a892e063-2941-418b-8a13-3141515a5384
+
+	/// Variación del promedio anual contra el promedio del año anterior.
+	measure 'Súper, año %' =
+			VAR A = MAX ( Calendario[Año] )
+			VAR Act = CALCULATE ( AVERAGE ( Series[IPCCarneVacuna] ), REMOVEFILTERS ( Calendario ), Calendario[Año] = A )
+			VAR Ant = CALCULATE ( AVERAGE ( Series[IPCCarneVacuna] ), REMOVEFILTERS ( Calendario ), Calendario[Año] = A - 1 )
+			RETURN
+			    IF ( NOT ISBLANK ( Act ) && NOT ISBLANK ( Ant ), DIVIDE ( Act, Ant ) - 1 )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Año a año
+		lineageTag: b200aed5-9331-4291-b883-2595b288adf4
+
+	measure 'Exportación en pesos, año %' =
+			VAR A = MAX ( Calendario[Año] )
+			VAR Act = CALCULATE ( AVERAGE ( Series[PrecioExpUYU] ), REMOVEFILTERS ( Calendario ), Calendario[Año] = A )
+			VAR Ant = CALCULATE ( AVERAGE ( Series[PrecioExpUYU] ), REMOVEFILTERS ( Calendario ), Calendario[Año] = A - 1 )
+			RETURN
+			    IF ( NOT ISBLANK ( Act ) && NOT ISBLANK ( Ant ), DIVIDE ( Act, Ant ) - 1 )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Año a año
+		lineageTag: 6a64deac-3582-4b7f-a94f-d9b57e50d44f
+
+	measure 'Exportación en dólares, año %' =
+			VAR A = MAX ( Calendario[Año] )
+			VAR Act = CALCULATE ( AVERAGE ( Series[PrecioExpUSD] ), REMOVEFILTERS ( Calendario ), Calendario[Año] = A )
+			VAR Ant = CALCULATE ( AVERAGE ( Series[PrecioExpUSD] ), REMOVEFILTERS ( Calendario ), Calendario[Año] = A - 1 )
+			RETURN
+			    IF ( NOT ISBLANK ( Act ) && NOT ISBLANK ( Ant ), DIVIDE ( Act, Ant ) - 1 )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Año a año
+		lineageTag: 56ba6c58-2982-4c37-9827-9c04ab4ca354
+
+	measure 'Inflación general, año %' =
+			VAR A = MAX ( Calendario[Año] )
+			VAR Act = CALCULATE ( AVERAGE ( Series[IPCGeneral] ), REMOVEFILTERS ( Calendario ), Calendario[Año] = A )
+			VAR Ant = CALCULATE ( AVERAGE ( Series[IPCGeneral] ), REMOVEFILTERS ( Calendario ), Calendario[Año] = A - 1 )
+			RETURN
+			    IF ( NOT ISBLANK ( Act ) && NOT ISBLANK ( Ant ), DIVIDE ( Act, Ant ) - 1 )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Año a año
+		lineageTag: 5d3a7e4b-6600-4aa5-85c0-777c75b92bbc
+
+	/// Correlación entre las variaciones del súper y del precio de exportación en pesos del mes anterior (2012-2025).
+	measure 'Relación real' = CALCULATE ( MAX ( Rezagos[CorrPesos] ), Rezagos[Meses] = 1 )
+		formatString: 0.00
+		displayFolder: Prueba del azar
+		lineageTag: 3909c133-3d08-458b-a640-6b0cd0b9a078
+
+	measure 'Relación en pesos' = MAX ( Rezagos[CorrPesos] )
+		formatString: 0.00
+		displayFolder: Prueba del azar
+		lineageTag: 4d011698-d6f1-430e-b232-cbf4a9245479
+
+	measure 'Relación en dólares' = MAX ( Rezagos[CorrDolares] )
+		formatString: 0.00
+		displayFolder: Prueba del azar
+		lineageTag: 00c69d9b-e3af-4bee-a8fa-847eb5c9336b
+
+	/// Correlación con la serie de exportación corrida en el tiempo: lo que daría el azar.
+	measure 'Relación al azar' = MAX ( PruebaAzar[Correlacion] )
+		formatString: 0.00
+		displayFolder: Prueba del azar
+		lineageTag: 3040d308-cb7b-4fe0-a783-f9e6b3facb23
+
+	measure 'Máximo del azar' = CALCULATE ( MAX ( PruebaAzar[Correlacion] ), REMOVEFILTERS ( PruebaAzar ) )
+		formatString: 0.00
+		displayFolder: Prueba del azar
+		lineageTag: 4eb7f0b8-b7a2-48ae-bfbb-f0287c18a135
+
+	measure 'Veces que el azar alcanzó la relación real' = CALCULATE ( COUNTROWS ( PruebaAzar ), PruebaAzar[Correlacion] >= [Relación real] ) + 0
+		formatString: 0
+		displayFolder: Prueba del azar
+		lineageTag: ce5cc296-8bb2-499a-a83d-8b12ebd0d74a
+
+	measure 'Pruebas al azar' = CALCULATE ( COUNTROWS ( PruebaAzar ), REMOVEFILTERS ( PruebaAzar ) )
+		formatString: 0
+		displayFolder: Prueba del azar
+		lineageTag: 5b4249e5-1144-4886-908e-8e0e080fbc59
+
+	measure 'Fuentes (texto)' = "INE (IPC y dólar BROU) e INAC · datos 2010-2026"
+		displayFolder: Textos
+		lineageTag: beed7ea8-4348-4bf1-ad93-3b10c962aedf
+
+	column 'Columna'
+		dataType: int64
+		isHidden
+		lineageTag: 0f4c1a9b-0e36-4381-8543-6185d7507646
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [x]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Medidas = calculated
+		mode: import
+		source = ROW ( "x", 0 )
+

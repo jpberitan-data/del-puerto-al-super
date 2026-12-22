@@ -1,0 +1,98 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "a41007617937434e7057",
+  "position": {
+    "x": 960,
+    "y": 88,
+    "z": 0,
+    "width": 296,
+    "height": 616,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Lo que muestran los datos",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "12pt",
+                      "color": "#14563F",
+                      "fontFamily": "Roboto"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Cuando el precio de exportación de la carne bovina sube en pesos, la carne vacuna en el súper sube al mes siguiente. Cuando baja, también baja.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#1E2A26",
+                      "fontFamily": "Roboto"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#1E2A26",
+                      "fontFamily": "Roboto"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Entre 2012 y 2025 la relación entre las dos variaciones es de 0,83 en una escala de 0 a 1.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#1E2A26",
+                      "fontFamily": "Roboto"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#1E2A26",
+                      "fontFamily": "Roboto"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Que se muevan juntas no prueba que una cause la otra: puede haber algo detrás de las dos.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#1E2A26",
+                      "fontFamily": "Roboto"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,16 @@
+model Model
+	culture: es-ES
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-UY
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["CarpetaDatos", "Series", "PruebaAzar", "Rezagos"]
+
+ref table Calendario
+ref table Series
+ref table PruebaAzar
+ref table Rezagos
+ref table Medidas
+

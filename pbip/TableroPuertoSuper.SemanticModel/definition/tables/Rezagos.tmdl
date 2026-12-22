@@ -1,0 +1,41 @@
+table Rezagos
+	lineageTag: c979bfc2-91b6-4df1-b8b6-bfb66ccdf6a9
+
+	column 'Meses'
+		dataType: int64
+		lineageTag: 557bb722-f382-4df1-8e2f-d25b573d6bf8
+		summarizeBy: none
+		sourceColumn: Meses
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CorrPesos'
+		dataType: double
+		formatString: 0.00
+		lineageTag: 339108b1-581f-426d-92eb-53690513ddbf
+		summarizeBy: none
+		sourceColumn: CorrPesos
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CorrDolares'
+		dataType: double
+		formatString: 0.00
+		lineageTag: 87270af1-5b91-40a3-90fb-2831d5448532
+		summarizeBy: none
+		sourceColumn: CorrDolares
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Rezagos = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(CarpetaDatos & "rezagos.csv"), [Delimiter = ",", Columns = 3, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"Meses", Int64.Type}, {"CorrPesos", type number}, {"CorrDolares", type number}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

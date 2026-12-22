@@ -1,0 +1,70 @@
+table Series
+	lineageTag: 4c5a2090-f9ec-4727-9d26-2685f64d5b5d
+
+	column 'Fecha'
+		dataType: dateTime
+		isHidden
+		formatString: Short Date
+		lineageTag: 66dec19c-f081-4bd5-ab06-cb1fdfd00244
+		summarizeBy: none
+		sourceColumn: Fecha
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'IPCCarneVacuna'
+		dataType: double
+		formatString: 0.00
+		lineageTag: 9057ec94-23ce-4f75-8319-a6e9240a4de1
+		summarizeBy: none
+		sourceColumn: IPCCarneVacuna
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'IPCGeneral'
+		dataType: double
+		formatString: 0.00
+		lineageTag: 5bacb01a-4fb8-47b2-839c-fa6554e73359
+		summarizeBy: none
+		sourceColumn: IPCGeneral
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PrecioExpUSD'
+		dataType: double
+		formatString: #,0
+		lineageTag: e42320f2-b4fc-47fb-90d2-dd0cdae94467
+		summarizeBy: none
+		sourceColumn: PrecioExpUSD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dolar'
+		dataType: double
+		formatString: 0.00
+		lineageTag: 7cb5c192-8d55-4525-831f-e7d712802ec5
+		summarizeBy: none
+		sourceColumn: Dolar
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PrecioExpUYU'
+		dataType: double
+		formatString: #,0
+		lineageTag: e9de8960-256a-4731-92be-9648bd274bae
+		summarizeBy: none
+		sourceColumn: PrecioExpUYU
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Series = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(CarpetaDatos & "series_mensual.csv"), [Delimiter = ",", Columns = 6, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"Fecha", type date}, {"IPCCarneVacuna", type number}, {"IPCGeneral", type number}, {"PrecioExpUSD", type number}, {"Dolar", type number}, {"PrecioExpUYU", type number}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

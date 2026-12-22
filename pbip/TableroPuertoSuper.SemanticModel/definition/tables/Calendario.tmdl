@@ -1,0 +1,57 @@
+table Calendario
+	dataCategory: Time
+	lineageTag: f0348e3c-9175-4b63-8a7b-dde2024f99cf
+
+	column 'Date'
+		dataType: dateTime
+		isKey
+		formatString: Short Date
+		lineageTag: 76f5f68e-2b16-41de-a2e3-1d0073f6ba94
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'InicioMes'
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: 658d5fe3-1fa6-4923-8774-c7a12115eeb4
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [InicioMes]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Año'
+		dataType: int64
+		formatString: 0
+		lineageTag: 2fdd7fa8-c674-43c8-ad7a-d66d417c2c89
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Año]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'MesNum'
+		dataType: int64
+		isHidden
+		lineageTag: 97e64076-4aad-4119-8bf8-83b7805c9a2e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [MesNum]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Calendario = calculated
+		mode: import
+		source =
+				VAR Base = CALENDAR ( DATE ( 2010, 1, 1 ), DATE ( 2026, 12, 31 ) )
+				RETURN
+				    ADDCOLUMNS (
+				        Base,
+				        "InicioMes", DATE ( YEAR ( [Date] ), MONTH ( [Date] ), 1 ),
+				        "Año", YEAR ( [Date] ),
+				        "MesNum", MONTH ( [Date] )
+				    )
+

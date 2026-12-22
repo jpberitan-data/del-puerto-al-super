@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "TableroPuertoSuper"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "ce32fb42-ecff-45d2-b642-8f391fdab4de"
+  }
+}
