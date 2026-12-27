@@ -23,7 +23,7 @@
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontSize": "12pt",
-                      "color": "#14563F",
+                      "color": "#0F3828",
                       "fontFamily": "Roboto"
                     }
                   }
@@ -35,7 +35,7 @@
                     "value": "Cuando el precio de exportación de la carne bovina sube en pesos, la carne vacuna en el súper sube al mes siguiente. Cuando baja, también baja.",
                     "textStyle": {
                       "fontSize": "11pt",
-                      "color": "#1E2A26",
+                      "color": "#042315",
                       "fontFamily": "Roboto"
                     }
                   }
@@ -47,7 +47,7 @@
                     "value": "",
                     "textStyle": {
                       "fontSize": "11pt",
-                      "color": "#1E2A26",
+                      "color": "#042315",
                       "fontFamily": "Roboto"
                     }
                   }
@@ -59,7 +59,7 @@
                     "value": "Entre 2012 y 2025 la relación entre las dos variaciones es de 0,83 en una escala de 0 a 1.",
                     "textStyle": {
                       "fontSize": "11pt",
-                      "color": "#1E2A26",
+                      "color": "#042315",
                       "fontFamily": "Roboto"
                     }
                   }
@@ -71,7 +71,7 @@
                     "value": "",
                     "textStyle": {
                       "fontSize": "11pt",
-                      "color": "#1E2A26",
+                      "color": "#042315",
                       "fontFamily": "Roboto"
                     }
                   }
@@ -83,7 +83,7 @@
                     "value": "Que se muevan juntas no prueba que una cause la otra: puede haber algo detrás de las dos.",
                     "textStyle": {
                       "fontSize": "11pt",
-                      "color": "#1E2A26",
+                      "color": "#042315",
                       "fontFamily": "Roboto"
                     }
                   }
