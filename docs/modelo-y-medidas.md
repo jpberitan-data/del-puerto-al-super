@@ -101,15 +101,17 @@ AVERAGE ( Series[Dolar] )
 
 **Súper, año %** · formato `+0.0%;-0.0%;0.0%`
 
-Variación del promedio anual contra el promedio del año anterior.
+Variación del promedio anual contra el promedio del año anterior. Solo entre años con los 12 meses.
 
 ```dax
 Súper, año % =
 VAR A = MAX ( Calendario[Año] )
 VAR Act = CALCULATE ( AVERAGE ( Series[IPCCarneVacuna] ), REMOVEFILTERS ( Calendario ), Calendario[Año] = A )
 VAR Ant = CALCULATE ( AVERAGE ( Series[IPCCarneVacuna] ), REMOVEFILTERS ( Calendario ), Calendario[Año] = A - 1 )
+VAR MesesAct = CALCULATE ( COUNT ( Series[IPCCarneVacuna] ), REMOVEFILTERS ( Calendario ), Calendario[Año] = A )
+VAR MesesAnt = CALCULATE ( COUNT ( Series[IPCCarneVacuna] ), REMOVEFILTERS ( Calendario ), Calendario[Año] = A - 1 )
 RETURN
-    IF ( NOT ISBLANK ( Act ) && NOT ISBLANK ( Ant ), DIVIDE ( Act, Ant ) - 1 )
+    IF ( MesesAct = 12 && MesesAnt = 12, DIVIDE ( Act, Ant ) - 1 )
 ```
 
 **Exportación en pesos, año %** · formato `+0.0%;-0.0%;0.0%`
@@ -119,8 +121,10 @@ Exportación en pesos, año % =
 VAR A = MAX ( Calendario[Año] )
 VAR Act = CALCULATE ( AVERAGE ( Series[PrecioExpUYU] ), REMOVEFILTERS ( Calendario ), Calendario[Año] = A )
 VAR Ant = CALCULATE ( AVERAGE ( Series[PrecioExpUYU] ), REMOVEFILTERS ( Calendario ), Calendario[Año] = A - 1 )
+VAR MesesAct = CALCULATE ( COUNT ( Series[PrecioExpUYU] ), REMOVEFILTERS ( Calendario ), Calendario[Año] = A )
+VAR MesesAnt = CALCULATE ( COUNT ( Series[PrecioExpUYU] ), REMOVEFILTERS ( Calendario ), Calendario[Año] = A - 1 )
 RETURN
-    IF ( NOT ISBLANK ( Act ) && NOT ISBLANK ( Ant ), DIVIDE ( Act, Ant ) - 1 )
+    IF ( MesesAct = 12 && MesesAnt = 12, DIVIDE ( Act, Ant ) - 1 )
 ```
 
 **Exportación en dólares, año %** · formato `+0.0%;-0.0%;0.0%`
@@ -130,8 +134,10 @@ Exportación en dólares, año % =
 VAR A = MAX ( Calendario[Año] )
 VAR Act = CALCULATE ( AVERAGE ( Series[PrecioExpUSD] ), REMOVEFILTERS ( Calendario ), Calendario[Año] = A )
 VAR Ant = CALCULATE ( AVERAGE ( Series[PrecioExpUSD] ), REMOVEFILTERS ( Calendario ), Calendario[Año] = A - 1 )
+VAR MesesAct = CALCULATE ( COUNT ( Series[PrecioExpUSD] ), REMOVEFILTERS ( Calendario ), Calendario[Año] = A )
+VAR MesesAnt = CALCULATE ( COUNT ( Series[PrecioExpUSD] ), REMOVEFILTERS ( Calendario ), Calendario[Año] = A - 1 )
 RETURN
-    IF ( NOT ISBLANK ( Act ) && NOT ISBLANK ( Ant ), DIVIDE ( Act, Ant ) - 1 )
+    IF ( MesesAct = 12 && MesesAnt = 12, DIVIDE ( Act, Ant ) - 1 )
 ```
 
 **Inflación general, año %** · formato `+0.0%;-0.0%;0.0%`
@@ -141,8 +147,10 @@ Inflación general, año % =
 VAR A = MAX ( Calendario[Año] )
 VAR Act = CALCULATE ( AVERAGE ( Series[IPCGeneral] ), REMOVEFILTERS ( Calendario ), Calendario[Año] = A )
 VAR Ant = CALCULATE ( AVERAGE ( Series[IPCGeneral] ), REMOVEFILTERS ( Calendario ), Calendario[Año] = A - 1 )
+VAR MesesAct = CALCULATE ( COUNT ( Series[IPCGeneral] ), REMOVEFILTERS ( Calendario ), Calendario[Año] = A )
+VAR MesesAnt = CALCULATE ( COUNT ( Series[IPCGeneral] ), REMOVEFILTERS ( Calendario ), Calendario[Año] = A - 1 )
 RETURN
-    IF ( NOT ISBLANK ( Act ) && NOT ISBLANK ( Ant ), DIVIDE ( Act, Ant ) - 1 )
+    IF ( MesesAct = 12 && MesesAnt = 12, DIVIDE ( Act, Ant ) - 1 )
 ```
 
 ### Prueba del azar
@@ -179,7 +187,7 @@ Relación al azar =
 MAX ( PruebaAzar[Correlacion] )
 ```
 
-**Máximo del azar** · formato `0.00`
+**Máximo del azar** · formato `0.000`
 
 ```dax
 Máximo del azar =
@@ -190,7 +198,9 @@ CALCULATE ( MAX ( PruebaAzar[Correlacion] ), REMOVEFILTERS ( PruebaAzar ) )
 
 ```dax
 Veces que el azar alcanzó la relación real =
-CALCULATE ( COUNTROWS ( PruebaAzar ), PruebaAzar[Correlacion] >= [Relación real] ) + 0
+VAR Real = [Relación real]
+RETURN
+    CALCULATE ( COUNTROWS ( PruebaAzar ), PruebaAzar[Correlacion] >= Real ) + 0
 ```
 
 **Pruebas al azar** · formato `0`
@@ -206,5 +216,5 @@ CALCULATE ( COUNTROWS ( PruebaAzar ), REMOVEFILTERS ( PruebaAzar ) )
 
 ```dax
 Fuentes (texto) =
-"INE (IPC y dólar BROU) e INAC · datos 2010-2026"
+"INE, BROU e INAC · 2010 a 2026"
 ```

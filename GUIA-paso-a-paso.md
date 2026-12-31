@@ -18,7 +18,7 @@ En Power BI Desktop: Archivo > Opciones y configuración > Opciones > Caracterí
 1. Abrí `pbip/TableroPuertoSuper.pbip`.
 2. Si tus datos no están en `C:\TableroPuertoSuper\datos\`: Inicio > Transformar datos > Editar parámetros > `CarpetaDatos`. Poné tu ruta terminada en `\`.
 3. Inicio > **Actualizar**. Los datos no viajan dentro del proyecto, así que hasta que actualices los visuales aparecen vacíos.
-4. Comprobá: la tarjeta «Relación súper y exportación» tiene que dar **0,83** y «Lo máximo que dio el azar» **0,32**.
+4. Comprobá: la tarjeta «Relación súper y exportación» tiene que dar **0,83** y «Lo máximo que dio el azar» **0,325**.
 
 ## 4. Revisar y pulir
 

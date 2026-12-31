@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "f5e076cff8a6d5532422",
   "position": {
     "x": 660,
@@ -24,7 +24,7 @@
                       "fontWeight": "bold",
                       "fontSize": "12pt",
                       "color": "#0F3828",
-                      "fontFamily": "Roboto"
+                      "fontFamily": "Roboto, 'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif"
                     }
                   }
                 ]
@@ -32,11 +32,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Lo que llega al súper es el precio de afuera convertido a pesos. Con el precio en dólares la relación es 0,63; en pesos, 0,83.",
+                    "value": "Lo que llega al súper es el precio de afuera convertido a pesos. Con un mes de diferencia, la relación es 0,63 en dólares y 0,83 en pesos.",
                     "textStyle": {
                       "fontSize": "11pt",
                       "color": "#042315",
-                      "fontFamily": "Roboto"
+                      "fontFamily": "Roboto, 'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif"
                     }
                   }
                 ]
@@ -48,7 +48,7 @@
                     "textStyle": {
                       "fontSize": "11pt",
                       "color": "#042315",
-                      "fontFamily": "Roboto"
+                      "fontFamily": "Roboto, 'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif"
                     }
                   }
                 ]
@@ -60,7 +60,7 @@
                     "textStyle": {
                       "fontSize": "11pt",
                       "color": "#042315",
-                      "fontFamily": "Roboto"
+                      "fontFamily": "Roboto, 'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif"
                     }
                   }
                 ]
